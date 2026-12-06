@@ -1,0 +1,99 @@
+---
+layout: default
+---
+<section class="hero" aria-labelledby="page-title">
+  <div class="container">
+    <div class="hero-content">
+      <h1 id="page-title" tabindex="-1">{{ page.hero.headline }}</h1>
+      <p class="hero-lead">{{ page.hero.summary }}</p>
+      <div class="hero-link-row">
+        <a class="section-link" href="{{ '/projects/' | relative_url }}">Browse CS 499 projects &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="featured-projects-heading">
+  <div class="container">
+    <div class="work-layout">
+      <header class="work-rail">
+        <h2 id="featured-projects-heading">Selected Work</h2>
+        <p class="work-rail-copy">Three coursework baselines refactored for explicit boundaries, measurable runtime, and input safety.</p>
+        <a class="section-link" href="{{ '/code-review/' | relative_url }}">Read the code review &rarr;</a>
+      </header>
+
+      <div class="work-cards">
+        {% for project in page.featured_projects %}
+        <article class="project-card">
+          <div class="project-meta-line">
+            <span class="project-index">{{ project.index }}</span>
+            <span class="project-category">{{ project.category }}</span>
+          </div>
+
+          <div class="project-card-header">
+            <h3>
+              <a class="card-title-link" href="{{ project.url | relative_url }}">{{ project.title }}</a>
+            </h3>
+            <p class="project-subtitle">{{ project.subtitle }}</p>
+          </div>
+
+          <p class="project-summary">{{ project.summary }}</p>
+
+          {% if project.highlight %}
+          <p class="project-note">{{ project.highlight }}</p>
+          {% endif %}
+
+          <div class="work-card-footer">
+            <ul class="tag-list tag-list--subtle" aria-label="{{ project.title }} stack">
+              {% for tech in project.stack %}
+              <li class="tag">{{ tech }}</li>
+              {% endfor %}
+            </ul>
+            <a class="card-cta" href="{{ project.url | relative_url }}">
+              Read case study <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" aria-labelledby="skills-matrix-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="skills-matrix-heading">Technical Capabilities</h2>
+      </div>
+      <p class="section-note">Core languages, web frameworks, and data tools used across these projects.</p>
+    </div>
+
+    <div class="capability-rows">
+      {% for group in page.skills_matrix %}
+      <section class="capability-row" aria-labelledby="skill-group-{{ forloop.index }}">
+        <div class="capability-heading">
+          <h3 id="skill-group-{{ forloop.index }}">{{ group.domain }}</h3>
+          <p class="capability-focus">{{ group.focus }}</p>
+        </div>
+        <ul class="capability-items">
+          {% for item in group.items %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% assign trimmed_content = content | strip %}
+{% if trimmed_content != "" %}
+<section class="section section-bordered">
+  <div class="container">
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</section>
+{% endif %}

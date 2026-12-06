@@ -1,0 +1,87 @@
+---
+layout: default
+---
+<header class="page-header project-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
+        <li aria-current="page">{{ page.title }}</li>
+      </ol>
+    </nav>
+
+    <h1 id="page-title" tabindex="-1">{{ page.title }}</h1>
+
+    <dl class="project-meta-strip">
+      {% if page.course_context %}
+      <div>
+        <dt>Original Course</dt>
+        <dd>{{ page.course_context }}</dd>
+      </div>
+      {% endif %}
+      {% if page.enhancement_category %}
+      <div>
+        <dt>CS 499 Focus</dt>
+        <dd>{{ page.enhancement_category }}</dd>
+      </div>
+      {% endif %}
+      {% if page.stack %}
+      <div>
+        <dt>Primary Stack</dt>
+        <dd class="meta-stack">{{ page.stack | join: " · " }}</dd>
+      </div>
+      {% endif %}
+      {% if page.repo_url %}
+      <div>
+        <dt>Repository</dt>
+        <dd>
+          <a class="repo-slug" href="{{ page.repo_url }}" target="_blank" rel="noopener noreferrer">{{ page.repo_label | default: page.repo_url }}</a>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+  </div>
+</header>
+
+<div class="container page-body">
+  {% if page.summary or page.lead %}
+  <p class="project-intro">{{ page.summary | default: page.lead }}</p>
+  {% endif %}
+
+  {% if page.screenshot_src %}
+  <figure class="media-frame">
+    <img
+      src="{{ page.screenshot_src | relative_url }}"
+      alt="{{ page.screenshot_alt | default: page.title }}"
+      width="{{ page.screenshot_width | default: 1280 }}"
+      height="{{ page.screenshot_height | default: 720 }}"
+      fetchpriority="high"
+    >
+    {% if page.screenshot_caption %}
+    <figcaption>{{ page.screenshot_caption }}</figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
+
+  <article class="prose">
+    {{ content }}
+  </article>
+
+  {% if page.prev_project or page.next_project %}
+  <nav class="project-pager" aria-label="Project navigation">
+    {% if page.prev_project %}
+    <a class="pager-link pager-prev" href="{{ page.prev_project.url | relative_url }}">
+      <span class="pager-label">&larr; Previous Project</span>
+      <span class="pager-title">{{ page.prev_project.title }}</span>
+    </a>
+    {% endif %}
+    {% if page.next_project %}
+    <a class="pager-link pager-next" href="{{ page.next_project.url | relative_url }}">
+      <span class="pager-label">Next Project &rarr;</span>
+      <span class="pager-title">{{ page.next_project.title }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</div>

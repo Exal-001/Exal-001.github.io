@@ -1,0 +1,18 @@
+title: Shawn Zellner | ePortfolio
+description: Software Engineer portfolio featuring full-stack architecture, reinforcement learning, data analytics, and CS 499 capstone work.
+author: Shawn Zellner
+github_username: Exal-001
+url: "https://exal-001.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
